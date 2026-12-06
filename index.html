@@ -3,131 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhinav Portfolio</title>
+    <title>Abhinav â€¢ Tech Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
+        
+        :root {
+            --primary: #00f5ff;
+            --secondary: #00ff88;
+            --dark: #0a0a0a;
+            --light: #ffffff;
         }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Neon Grid Background */
+        .grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(
+                    rgba(0, 245, 255, 0.05) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(90deg,
+                    rgba(0, 245, 255, 0.05) 1px,
+                    transparent 1px
+                );
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+        
+        /* Animated Blobs */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.2) 0%, transparent 70%);
+            filter: blur(100px);
+            animation: float 20s infinite ease-in-out;
+            opacity: 0.3;
+        }
+        
+        .blob:nth-child(1) {
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+        
+        .blob:nth-child(2) {
+            bottom: -300px;
+            right: -200px;
+            animation-delay: 5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, -100px) scale(1.1); }
+            50% { transform: translate(-100px, 100px) scale(0.9); }
+            75% { transform: translate(50px, -50px) scale(1.05); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light);
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+        
+        /* Hero Section */
         .hero {
-            text-align: center;
-            padding: 4rem 2rem;
-            flex: 1;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            padding-top: 8rem;
         }
-        h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 800;
+        
+        .hero-name {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1rem;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
-        .subtitle {
-            font-size: 1.25rem;
-            opacity: 0.9;
+        
+        .hero-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            opacity: 0.8;
             margin-bottom: 2rem;
+            font-weight: 300;
         }
-        .cta {
+        
+        .btn {
             display: inline-block;
             padding: 1rem 2rem;
-            background: #fff;
-            color: #667eea;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #000;
             text-decoration: none;
-            border-radius: 50px;
             font-weight: 600;
+            border-radius: 50px;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 245, 255, 0.3);
         }
-        .cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 245, 255, 0.4);
         }
-        .contact {
-            padding: 2rem;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            margin: 2rem;
-            width: 100%;
-            max-width: 500px;
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
         }
-        .contact h2 {
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .form-group {
             margin-bottom: 1.5rem;
-            color: #fff;
         }
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
         }
-        input, textarea {
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
             padding: 1rem;
-            border: none;
-            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--light);
             font-family: inherit;
             font-size: 1rem;
-            background: rgba(255,255,255,0.2);
-            color: #333;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
-        button {
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
             padding: 1rem;
-            background: #fff;
-            color: #667eea;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #000;
             border: none;
-            border-radius: 8px;
-            cursor: pointer;
+            border-radius: 10px;
             font-weight: 600;
+            cursor: pointer;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
-        button:hover {
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 25px rgba(0, 245, 255, 0.4);
+        }
+        
+        /* Typing Effect */
+        .typing {
+            color: var(--secondary);
+            animation: typing 3.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes typing {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.5;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-name {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="grid"></div>
+    
+    <div class="blob"></div>
+    <div class="blob"></div>
+    
     <header>
-        <nav style="padding: 1rem 2rem; position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center;">
-            <div style="font-weight: 700; font-size: 1.5rem;">ABHINAV</div>
-            <ul style="display: flex; gap: 2rem; list-style: none;">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="logo">abhinav.dev</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </header>
     
     <section class="hero">
-        <h1>Hello, I'm Abhinav</h1>
-        <p class="subtitle">Building things that matter</p>
-        <a href="#contact" class="cta">Get In Touch</a>
+        <h1 class="hero-name">Abhinav</h1>
+        <p class="hero-title">Building <span class="typing"></span> things that matter</p>
+        <a href="#contact" class="btn">Get In Touch</a>
     </section>
     
-    <section id="contact" class="contact">
-        <h2>Let's Connect</h2>
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">Let's Connect</h2>
         <form id="contactForm">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
-            <button type="submit">Send Message</button>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Your Message..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
         </form>
     </section>
     
-    <footer style="text-align: center; padding: 1rem; opacity: 0.7;">
-        © 2024 Abhinav. All rights reserved.
+    <footer>
+        &copy; 2024 Abhinav. Crafted with care.
     </footer>
     
     <script>
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for your message!');
+            const name = document.getElementById('name').value;
+            alert(`Thank you ${name}! Your message has been sent.`);
             this.reset();
         });
     </script>
